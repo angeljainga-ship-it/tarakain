@@ -1,0 +1,363 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>TaraKain - Styled</title>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<nav class="navbar" id="navbar">
+  <div class="nav-content container">
+    <div class="logo" onclick="window.scrollTo({top:0,behavior:'smooth'})">
+      <i class="fa-solid fa-utensils"></i>
+      <div style="display:flex;flex-direction:column;line-height:1;">
+        <strong>Tara<span style="color:var(--gold)">Kain</span></strong>
+        <small style="opacity:.85;color:#ddd">Local Goodness</small>
+      </div>
+    </div>
+
+    <div class="nav-links">
+      <a onclick="document.getElementById('home').scrollIntoView({behavior:'smooth'})">Home</a>
+      <a onclick="document.getElementById('menu').scrollIntoView({behavior:'smooth'})">Menu</a>
+      <a onclick="document.getElementById('cartSection').scrollIntoView({behavior:'smooth'})">Cart</a>
+      <button class="cart-btn-wrapper" onclick="toggleCart()">
+        <i class="fa-solid fa-basket-shopping"></i>
+        <span id="cartCount" class="cart-badge">0</span>
+      </button>
+    </div>
+
+    <button class="mobile-menu-btn" onclick="toggleMobileMenu()"><i class="fa-solid fa-bars"></i></button>
+  </div>
+</nav>
+
+<div id="mobileMenu" style="display:none">
+  <a onclick="toggleMobileMenu(); document.getElementById('home').scrollIntoView({behavior:'smooth'})">Home</a>
+  <a onclick="toggleMobileMenu(); document.getElementById('menu').scrollIntoView({behavior:'smooth'})">Menu</a>
+  <button onclick="toggleMobileMenu(); toggleCart()">View Cart</button>
+</div>
+
+<section id="home" class="hero">
+  <div class="hero-bg"><img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?q=80&w=870&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"></div>
+  <div class="hero-gradient"></div>
+  <div class="hero-content container">
+    <span class="hero-tag">Comfort Food & Delivery</span>
+    <h1 class="hero-title">Cravings? <span>TaraKain</span></h1>
+    <p class="hero-desc">Delicious food delivered right to you - made fresh, tasty, and full of heart.</p>
+    <div style="display:flex;gap:.8rem;justify-content:center">
+      <button class="btn btn-gold" onclick="document.getElementById('menu').scrollIntoView({behavior:'smooth'})">Order Now</button>
+      <button class="btn btn-outline" onclick="toggleDarkMode()">Toggle Dark</button>
+    </div>
+  </div>
+</section>
+
+<section id="menu" class="section-menu container">
+  <div class="section-header">
+    <span class="section-tag">Discover</span>
+    <h2 class="section-title">Our Menu</h2>
+    <div class="separator"></div>
+  </div>
+
+  <div class="menu-tabs">
+    <button class="tab-btn active" onclick="filterTara('all', this)">All</button>
+    <button class="tab-btn" onclick="filterTara('main', this)">Main Dish</button>
+    <button class="tab-btn" onclick="filterTara('snacks', this)">Snacks</button>
+    <button class="tab-btn" onclick="filterTara('drinks', this)">Drinks</button>
+    <button class="tab-btn" onclick="filterTara('desserts', this)">Desserts</button>
+  </div>
+
+  <div id="taraGrid" class="menu-grid">
+    <div class="tara-item" data-category="main" data-name="Chicken Wings" data-price="120" data-img="https://images.unsplash.com/photo-1637273484026-11d51fb64024?q=80&w=387&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D">
+      <div class="tara-img"><img src="https://images.unsplash.com/photo-1637273484026-11d51fb64024?q=80&w=387&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"></div>
+      <div class="tara-details">
+        <div class="tara-head">
+          <div class="tara-name">Chicken Wings</div>
+          <div class="tara-price">PHP 120</div>
+        </div>
+        <div class="tara-desc">Crispy seasoned wings - perfect with ketchup or gravy.</div>
+        <div class="tara-actions">
+          <input type="number" min="1" value="1" class="qty-input">
+          <button onclick="addToCartFromNode(this)">Add to Cart</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="tara-item" data-category="main" data-name="Classic Burger" data-price="90" data-img="https://images.unsplash.com/photo-1625813506062-0aeb1d7a094b?q=80&w=1374&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D">
+      <div class="tara-img"><img src="https://images.unsplash.com/photo-1625813506062-0aeb1d7a094b?q=80&w=1374&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt=""></div>
+      <div class="tara-details">
+        <div class="tara-head">
+          <div class="tara-name">Classic Burger</div>
+          <div class="tara-price">PHP 90</div>
+        </div>
+        <div class="tara-desc">Juicy beef patty, lettuce, tomato, and special sauce.</div>
+        <div class="tara-actions">
+          <input type="number" min="1" value="1" class="qty-input">
+          <button onclick="addToCartFromNode(this)">Add to Cart</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="tara-item" data-category="main" data-name="Spaghetti" data-price="85" data-img="https://images.unsplash.com/photo-1627042633145-b780d842ba45?q=80&w=387&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D">
+      <div class="tara-img"><img src="https://images.unsplash.com/photo-1627042633145-b780d842ba45?q=80&w=387&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D""></div>
+      <div class="tara-details">
+        <div class="tara-head">
+          <div class="tara-name">Spaghetti</div>
+          <div class="tara-price">PHP 85</div>
+        </div>
+        <div class="tara-desc">Classic sweet-style spaghetti with meat sauce.</div>
+        <div class="tara-actions">
+          <input type="number" min="1" value="1" class="qty-input">
+          <button onclick="addToCartFromNode(this)">Add to Cart</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="tara-item" data-category="main" data-name="Fried Chicken" data-price="150" data-img="https://images.unsplash.com/photo-1562967916-eb82221dfb92?q=80&w=386&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D">
+      <div class="tara-img"><img src="https://images.unsplash.com/photo-1562967916-eb82221dfb92?q=80&w=386&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D""></div>
+      <div class="tara-details">
+        <div class="tara-head">
+          <div class="tara-name">Fried Chicken</div>
+          <div class="tara-price">PHP 150</div>
+        </div>
+        <div class="tara-desc">Crispy on the outside, juicy on the inside.</div>
+        <div class="tara-actions">
+          <input type="number" min="1" value="1" class="qty-input">
+          <button onclick="addToCartFromNode(this)">Add to Cart</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="tara-item" data-category="snacks" data-name="French Fries" data-price="50" data-img="https://images.unsplash.com/photo-1630431341973-02e1b662ec35?q=80&w=387&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D">
+      <div class="tara-img"><img src="https://images.unsplash.com/photo-1630431341973-02e1b662ec35?q=80&w=387&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D""></div>
+      <div class="tara-details">
+        <div class="tara-head">
+          <div class="tara-name">French Fries</div>
+          <div class="tara-price">PHP 50</div>
+        </div>
+        <div class="tara-desc">Golden fries seasoned to perfection.</div>
+        <div class="tara-actions">
+          <input type="number" min="1" value="1" class="qty-input">
+          <button onclick="addToCartFromNode(this)">Add to Cart</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="tara-item" data-category="snacks" data-name="Hotdog Sandwich" data-price="70" data-img="https://images.unsplash.com/photo-1619538189873-3f511db5fec6?q=80&w=464&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D">
+      <div class="tara-img"><img src="https://images.unsplash.com/photo-1619538189873-3f511db5fec6?q=80&w=464&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D""></div>
+      <div class="tara-details">
+        <div class="tara-head">
+          <div class="tara-name">Hotdog Sandwich</div>
+          <div class="tara-price">PHP 70</div>
+        </div>
+        <div class="tara-desc">Classic hotdog with fluffy bread and condiments.</div>
+        <div class="tara-actions">
+          <input type="number" min="1" value="1" class="qty-input">
+          <button onclick="addToCartFromNode(this)">Add to Cart</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="tara-item" data-category="snacks" data-name="Pizza Slice" data-price="100" data-img="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?q=80&w=481&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D">
+      <div class="tara-img"><img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?q=80&w=481&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D""></div>
+      <div class="tara-details">
+        <div class="tara-head">
+          <div class="tara-name">Pizza Slice</div>
+          <div class="tara-price">PHP 100</div>
+        </div>
+        <div class="tara-desc">Cheesy slice with tomato base and herbs.</div>
+        <div class="tara-actions">
+          <input type="number" min="1" value="1" class="qty-input">
+          <button onclick="addToCartFromNode(this)">Add to Cart</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="tara-item" data-category="drinks" data-name="Milk Tea" data-price="70" data-img="https://images.unsplash.com/photo-1525803377221-4f6ccdaa5133?q=80&w=1474&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D">
+      <div class="tara-img"><img src="https://images.unsplash.com/photo-1525803377221-4f6ccdaa5133?q=80&w=1474&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D""></div>
+      <div class="tara-details">
+        <div class="tara-head">
+          <div class="tara-name">Milk Tea</div>
+          <div class="tara-price">PHP 70</div>
+        </div>
+        <div class="tara-desc">Creamy milk tea served with pearls on request.</div>
+        <div class="tara-actions">
+          <input type="number" min="1" value="1" class="qty-input">
+          <button onclick="addToCartFromNode(this)">Add to Cart</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="tara-item" data-category="drinks" data-name="Iced Coffee" data-price="60" data-img="https://images.unsplash.com/photo-1592663527359-cf6642f54cff?q=80&w=419&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D">
+      <div class="tara-img"><img src="https://images.unsplash.com/photo-1592663527359-cf6642f54cff?q=80&w=419&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D""></div>
+      <div class="tara-details">
+        <div class="tara-head">
+          <div class="tara-name">Iced Coffee</div>
+          <div class="tara-price">PHP 60</div>
+        </div>
+        <div class="tara-desc">Chilled brewed coffee with milk and ice.</div>
+        <div class="tara-actions">
+          <input type="number" min="1" value="1" class="qty-input">
+          <button onclick="addToCartFromNode(this)">Add to Cart</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="tara-item" data-category="drinks" data-name="Soft Drink" data-price="40" data-img="https://images.unsplash.com/photo-1570633141712-9c519e90b85c?q=80&w=1031&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D">
+      <div class="tara-img"><img src="https://images.unsplash.com/photo-1570633141712-9c519e90b85c?q=80&w=1031&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D""></div>
+      <div class="tara-details">
+        <div class="tara-head">
+          <div class="tara-name">Soft Drink</div>
+          <div class="tara-price">PHP 40</div>
+        </div>
+        <div class="tara-desc">Refreshing carbonated beverage.</div>
+        <div class="tara-actions">
+          <input type="number" min="1" value="1" class="qty-input">
+          <button onclick="addToCartFromNode(this)">Add to Cart</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="tara-item" data-category="drinks" data-name="Fruit Shake" data-price="75" data-img="https://images.unsplash.com/photo-1626200949410-dd50c64170c9?q=80&w=426&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D">
+      <div class="tara-img"><img src="https://images.unsplash.com/photo-1626200949410-dd50c64170c9?q=80&w=426&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D""></div>
+      <div class="tara-details">
+        <div class="tara-head">
+          <div class="tara-name">Fruit Shake</div>
+          <div class="tara-price">PHP 75</div>
+        </div>
+        <div class="tara-desc">Fresh blended seasonal fruits.</div>
+        <div class="tara-actions">
+          <input type="number" min="1" value="1" class="qty-input">
+          <button onclick="addToCartFromNode(this)">Add to Cart</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="tara-item" data-category="desserts" data-name="Chocolate Cake" data-price="90" data-img="https://images.unsplash.com/photo-1709195902163-7eee13e78970?q=80&w=746&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D">
+      <div class="tara-img"><img src="https://images.unsplash.com/photo-1709195902163-7eee13e78970?q=80&w=746&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D""></div>
+      <div class="tara-details">
+        <div class="tara-head">
+          <div class="tara-name">Chocolate Cake</div>
+          <div class="tara-price">PHP 90</div>
+        </div>
+        <div class="tara-desc">Rich and moist chocolate cake slice.</div>
+        <div class="tara-actions">
+          <input type="number" min="1" value="1" class="qty-input">
+          <button onclick="addToCartFromNode(this)">Add to Cart</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="tara-item" data-category="desserts" data-name="Cheesecake" data-price="100" data-img="https://images.unsplash.com/photo-1642588355539-1fa4ebb910c6?q=80&w=388&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D">
+      <div class="tara-img"><img src="https://images.unsplash.com/photo-1642588355539-1fa4ebb910c6?q=80&w=388&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D""></div>
+      <div class="tara-details">
+        <div class="tara-head">
+          <div class="tara-name">Cheesecake</div>
+          <div class="tara-price">PHP 100</div>
+        </div>
+        <div class="tara-desc">Creamy cheesecake with buttery crust.</div>
+        <div class="tara-actions">
+          <input type="number" min="1" value="1" class="qty-input">
+          <button onclick="addToCartFromNode(this)">Add to Cart</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="tara-item" data-category="desserts" data-name="Sushi Roll" data-price="130" data-img="https://images.unsplash.com/photo-1579871494447-9811cf80d66c?q=80&w=870&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D">
+      <div class="tara-img"><img src="https://images.unsplash.com/photo-1579871494447-9811cf80d66c?q=80&w=870&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D""></div>
+      <div class="tara-details">
+        <div class="tara-head">
+          <div class="tara-name">Sushi Roll</div>
+          <div class="tara-price">PHP 130</div>
+        </div>
+        <div class="tara-desc">Assorted sushi roll with soy and wasabi.</div>
+        <div class="tara-actions">
+          <input type="number" min="1" value="1" class="qty-input">
+          <button onclick="addToCartFromNode(this)">Add to Cart</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="tara-item" data-category="desserts" data-name="Ice Cream Sundae" data-price="80" data-img="https://images.unsplash.com/photo-1708782343454-5d66dda6e107?q=80&w=580&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D">
+      <div class="tara-img"><img src="https://images.unsplash.com/photo-1708782343454-5d66dda6e107?q=80&w=580&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D""></div>
+      <div class="tara-details">
+        <div class="tara-head">
+          <div class="tara-name">Ice Cream Sundae</div>
+          <div class="tara-price">PHP 80</div>
+        </div>
+        <div class="tara-desc">Vanilla & chocolate scoops with toppings.</div>
+        <div class="tara-actions">
+          <input type="number" min="1" value="1" class="qty-input">
+          <button onclick="addToCartFromNode(this)">Add to Cart</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="cartSection" style="padding:2.5rem 1rem;background:transparent">
+  <div class="container">
+    <h2 style="margin-bottom:.7rem">Cart & Order</h2>
+    <div class="about-card">
+      <p>TaraKain started as a small local food business with one goal - bringing joy through delicious meals. Quality, taste, and fast service is our priority.</p>
+    </div>
+
+    <ul id="cart-list" style="max-width:720px;margin:0 auto 1rem auto;"></ul>
+    <h3 style="text-align:center">Total: PHP <span id="total">0</span></h3>
+    <div style="max-width:720px;margin:1rem auto 0 auto">
+      <div class="order-form">
+       
+
+<div id="cartOverlay" class="overlay-backdrop" onclick="toggleCart()"></div>
+<aside id="cartSidebar" class="cart-sidebar" aria-hidden="true">
+  <div class="cart-header">
+    <h3 class="cart-title">Your Order</h3>
+    <button class="close-cart" onclick="toggleCart()"><i class="fa-solid fa-times"></i></button>
+  </div>
+
+  <div id="cartItems" class="cart-items">
+    <p style="color:#999;text-align:center;padding:1.5rem">Your cart is empty.</p>
+  </div>
+
+  <div class="cart-footer">
+    <div class="cart-total"><span>Total</span><span id="cartTotal">PHP 0</span></div>
+    <button onclick="openCheckoutModal()" class="btn-submit">Checkout</button>
+  </div>
+</aside>
+
+<div id="toast" class="toast"><i class="fa-solid fa-check-circle" style="color:#16a34a"></i>
+  <div style="margin-left:.6rem">
+    <h4 id="toastTitle">Success</h4>
+    <p id="toastMsg">Item added to cart.</p>
+  </div>
+</div>
+
+<div id="receiptModal" class="modal" role="dialog" aria-modal="true">
+  <div class="modal-content">
+    <span class="close" onclick="closeReceipt()" style="float:right;cursor:pointer">&times;</span>
+    <h2>Order Summary</h2>
+
+    <div id="receiptDetails">
+    </div>
+
+    <div style="margin-top:12px">
+      <button class="btn-submit" onclick="confirmOrder()">Confirm & Place Order</button>
+    </div>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
+
+
+
+
+
+
+
+
